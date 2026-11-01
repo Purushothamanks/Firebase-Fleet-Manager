@@ -861,15 +861,78 @@ body {
 @media (max-width: 420px) {
   .nav-container {
     padding: 0 10px;
+    gap: 6px;
+  }
+  .brand {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .brand-text {
+    min-width: 0;
+    overflow: hidden;
   }
   .brand-text h1 {
-    font-size: 14px;
+    font-size: clamp(12px, 3.8vw, 14px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .theme-toggle-btn,
+  #btn-ping-all {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .main-content {
     padding: 14px 10px 30px;
   }
   .metrics-grid {
     grid-template-columns: 1fr;
+  }
+  .auth-card {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+  .auth-title {
+    font-size: 18px;
+  }
+  .auth-desc {
+    font-size: 13px;
+  }
+  .auth-input {
+    font-size: 13px;
+    padding: 12px 38px 12px 36px;
+  }
+}
+
+/* Extra Small Phones (<= 340px) */
+@media (max-width: 340px) {
+  .nav-container {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  .brand-text h1 {
+    font-size: 11px;
+    max-width: 90px;
+  }
+  .filter-btn {
+    font-size: 10px;
+    padding: 6px 2px;
   }
 }
 
