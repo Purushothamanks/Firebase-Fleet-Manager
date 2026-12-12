@@ -18,7 +18,8 @@ const FLEET = [
   { id: 'webmarketz', name: 'Web Market', url: 'https://webmarketz.web.app' },
   { id: 'mygovthub', name: 'InfraPulse AI', url: 'https://mygovthub.web.app' },
   { id: 'infinite-techfest', name: 'Infinite Techfest', url: 'https://infinite-techfest.web.app' },
-  { id: 'portfoli-yo', name: 'Purushothaman Portfolio', url: 'https://portfoli-yo.web.app' }
+  { id: 'portfoli-yo', name: 'Purushothaman Portfolio', url: 'https://portfoli-yo.web.app' },
+  { id: 'labrepos-sync', name: 'LabRepos', url: 'https://labrepos-sync.web.app' }
 ];
 
 function pingUrl(target) {

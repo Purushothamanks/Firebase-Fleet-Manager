@@ -157,6 +157,18 @@ const INITIAL_FLEET = {
     estimatedReturn: "15 min",
     bypassKey: "fleet-admin-secret-2026",
     lastChanged: new Date().toISOString()
+  },
+  "labrepos-sync": {
+    name: "LabRepos",
+    tagline: "Realtime Collaborative Project & Review Workspace",
+    url: "https://labrepos-sync.web.app",
+    altUrl: "https://labrepos-sync.firebaseapp.com",
+    status: "live",
+    maintenanceTitle: "Workspace Maintenance",
+    maintenanceMsg: "LabRepos realtime sync and project review pipelines are undergoing scheduled maintenance. Back shortly.",
+    estimatedReturn: "15 min",
+    bypassKey: "fleet-admin-secret-2026",
+    lastChanged: new Date().toISOString()
   }
 };
 

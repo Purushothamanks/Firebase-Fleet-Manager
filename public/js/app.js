@@ -203,10 +203,11 @@ document.addEventListener('DOMContentLoaded', () => {
     'webmarketz': 'fa-solid fa-store',
     'mygovthub': 'fa-solid fa-city',
     'infinite-techfest': 'fa-solid fa-ticket',
-    'portfoli-yo': 'fa-solid fa-user-tie'
+    'portfoli-yo': 'fa-solid fa-user-tie',
+    'labrepos-sync': 'fa-solid fa-code-branch'
   };
 
-  // Full 11-Project Default Fallback Registry
+  // Full 12-Project Default Fallback Registry
   const FALLBACK_FLEET = {
     'slss-system-share': { site_id: 'slss-system-share', name: 'SLSS (System Live Screen Sharing)', tagline: 'Encrypted Real-Time Wayland Desktop Stream', url: 'https://slss-system-share.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
     'aio-universe': { site_id: 'aio-universe', name: 'AIO Platform', tagline: 'AI Tools Directory & Aggregator', url: 'https://aio-universe.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
@@ -218,7 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'webmarketz': { site_id: 'webmarketz', name: 'Web Market', tagline: 'Tailwind UI Marketplace & Studio', url: 'https://webmarketz.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
     'mygovthub': { site_id: 'mygovthub', name: 'InfraPulse AI', tagline: 'Civic Infrastructure Copilot', url: 'https://mygovthub.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
     'infinite-techfest': { site_id: 'infinite-techfest', name: 'Infinite Techfest 2026', tagline: 'National Inter-Collegiate Technical Symposium', url: 'https://infinite-techfest.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'portfoli-yo': { site_id: 'portfoli-yo', name: 'Purushothaman Portfolio', tagline: 'Full-Stack & AI Engineer Portfolio', url: 'https://portfoli-yo.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' }
+    'portfoli-yo': { site_id: 'portfoli-yo', name: 'Purushothaman Portfolio', tagline: 'Full-Stack & AI Engineer Portfolio', url: 'https://portfoli-yo.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
+    'labrepos-sync': { site_id: 'labrepos-sync', name: 'LabRepos', tagline: 'Realtime Collaborative Project & Review Workspace', url: 'https://labrepos-sync.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' }
   };
 
   // 1. Load Fleet from Supabase Cloud (with resilient offline cache)
