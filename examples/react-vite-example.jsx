@@ -1,12 +1,12 @@
 // React / Vite Integration Example (e.g. index.html or App.jsx)
 
 // Option A: In index.html (Recommended)
-// Add the <script src="https://your-fleet-server.com/guard.js" data-site-id="task-teamtracker"></script> in index.html
+// Add the <script src="https://your-fleet-server.com/guard.js" data-site-id="lafsai"></script> in index.html
 
 // Option B: React Component Hook (if dynamic loading is preferred)
 import { useEffect } from 'react';
 
-export function useFleetGuard(siteId = 'task-teamtracker', apiUrl = 'http://localhost:4000') {
+export function useFleetGuard(siteId = 'lafsai', apiUrl = 'http://localhost:4000') {
   useEffect(() => {
     if (document.getElementById('fleet-guard-script')) return;
 

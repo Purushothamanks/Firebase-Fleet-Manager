@@ -11,7 +11,7 @@ Add the following `<script>` tag into the `<head>` of your application's `index.
 ```html
 <script 
   src="https://your-fleet-server.com/guard.js" 
-  data-site-id="aio-universe" 
+  data-site-id="lafsai" 
   data-check-interval="5000">
 </script>
 ```
@@ -22,7 +22,7 @@ Add the following `<script>` tag into the `<head>` of your application's `index.
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
-| `data-site-id` | `string` | *required* | The unique project identifier (e.g. `aio-universe`, `department-rpsit`, `mygovthub`). |
+| `data-site-id` | `string` | *required* | The unique project identifier (e.g. `lafsai`, `labrepos-sync`, `mygovthub`, `portfoli-yo`). |
 | `data-api-url` | `string` | Origin of the script | The base URL of your Fleet Sentinel server. Automatically inferred if hosted on the same origin. |
 | `data-check-interval` | `number` | `5000` | Heartbeat check interval in milliseconds (default: 5 seconds). |
 | `data-bypass-param` | `string` | `bypass` | URL query parameter name used to unlock the site for administrators. |
@@ -36,7 +36,7 @@ When a site is placed under maintenance, administrators can bypass the maintenan
 1. **URL Secret Parameter:**
    Append `?bypass=YOUR_SECRET_KEY` to the URL.
    ```
-   https://aio-universe.web.app/?bypass=fleet-admin-secret-2026
+   https://lafsai.web.app/?bypass=fleet-admin-secret-2026
    ```
    The guard securely stores the verified bypass token in `sessionStorage` so you can freely navigate between pages.
 

@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![GitHub Pages](https://img.shields.io/badge/Hosted%20On-GitHub%20Pages-blueviolet.svg)](https://purushothamanks.github.io/Firebase-Fleet-Manager/)
 [![Cloud State](https://img.shields.io/badge/Cloud%20State-Supabase%2024%2F7-emerald.svg)](https://supabase.com/)
-[![Status](https://img.shields.io/badge/Fleet%20Status-11%20Apps%20Operational-brightgreen.svg)](#-monitored-fleet-registry)
+[![Status](https://img.shields.io/badge/Fleet%20Status-5%20Apps%20Operational-brightgreen.svg)](#-monitored-fleet-registry)
 
 ---
 
@@ -41,14 +41,11 @@ flowchart TD
     end
 
     subgraph ClientGuard ["🛡️ Universal Client Guard (Embedded in Apps)"]
-        G1["guard.js on aio-universe.web.app"]
-        G2["guard.js on department-rpsit.web.app"]
-        G3["guard.js on ecofinancies.web.app"]
-        G4["guard.js on easy-kart-d6d3a.web.app"]
-        G5["guard.js on lafsai.web.app"]
-        G6["guard.js on task-teamtracker.web.app"]
-        G7["guard.js on webmarketz.web.app"]
-        G8["guard.js on mygovthub.web.app"]
+        G1["guard.js on arunelectricals.web.app"]
+        G2["guard.js on lafsai.web.app"]
+        G3["guard.js on labrepos-sync.web.app"]
+        G4["guard.js on mygovthub.web.app"]
+        G5["guard.js on portfoli-yo.web.app"]
     end
 
     DB -.->|Sub-second sync| G1
@@ -56,9 +53,6 @@ flowchart TD
     DB -.->|Sub-second sync| G3
     DB -.->|Sub-second sync| G4
     DB -.->|Sub-second sync| G5
-    DB -.->|Sub-second sync| G6
-    DB -.->|Sub-second sync| G7
-    DB -.->|Sub-second sync| G8
 
     subgraph UserExperience ["👤 Public Visitors vs Administrators"]
         Visitor["Public Visitors: See Glassmorphic Maintenance Screen"]
@@ -120,17 +114,11 @@ sequenceDiagram
 
 | # | Project ID | Application Name | Live Production URL | Primary Stack |
 |:---:|---|---|---|---|
-| **1** | `slss-system-share` | **SLSS Live Stream** | [https://slss-system-share.web.app](https://slss-system-share.web.app) | Real-time Wayland Stream, Python/JS |
-| **2** | `aio-universe` | **AIO Platform** | [https://aio-universe.web.app](https://aio-universe.web.app) | React 18, Babel CDN |
-| **3** | `department-rpsit` | **RPSIT Department Portal** | [https://department-rpsit.web.app](https://department-rpsit.web.app) | Modern HTML5, Responsive Portal |
-| **4** | `ecofinancies` | **FinancePro** | [https://ecofinancies.web.app](https://ecofinancies.web.app) | Single-Page Finance Suite |
-| **5** | `easy-kart-d6d3a` | **Easy Kart** | [https://easy-kart-d6d3a.web.app](https://easy-kart-d6d3a.web.app) | E-Commerce Product Aggregator |
-| **6** | `lafsai` | **LAF AI Platform** | [https://lafsai.web.app](https://lafsai.web.app) | React 19, Vite, Tailwind |
-| **7** | `task-teamtracker` | **Team Task Tracker** | [https://task-teamtracker.web.app](https://task-teamtracker.web.app) | React 19, Vite, Kanban Engine |
-| **8** | `webmarketz` | **Web Market** | [https://webmarketz.web.app](https://webmarketz.web.app) | Next.js Static Export, Tailwind |
-| **9** | `mygovthub` | **InfraPulse AI** | [https://mygovthub.web.app](https://mygovthub.web.app) | Next.js 16 App Router, Civic GIS |
-| **10** | `infinite-techfest` | **Infinite Techfest 2026** | [https://infinite-techfest.web.app](https://infinite-techfest.web.app) | Symposium Registration & Passes |
-| **11** | `portfoli-yo` | **Purushothaman Portfolio** | [https://portfoli-yo.web.app](https://portfoli-yo.web.app) | Full-Stack & AI Engineer Showcase |
+| **1** | `arunelectricals` | **Arun Electricals & Hardwares** | [https://arunelectricals.web.app](https://arunelectricals.web.app) | React 19, Vite, Tailwind, Supabase |
+| **2** | `lafsai` | **LAF AI Platform** | [https://lafsai.web.app](https://lafsai.web.app) | React 19, Vite, Tailwind |
+| **3** | `mygovthub` | **InfraPulse AI** | [https://mygovthub.web.app](https://mygovthub.web.app) | Next.js 16 App Router, Civic GIS |
+| **4** | `portfoli-yo` | **Purushothaman Portfolio** | [https://portfoli-yo.web.app](https://portfoli-yo.web.app) | Full-Stack & AI Engineer Showcase |
+| **5** | `labrepos-sync` | **LabRepos** | [https://labrepos-sync.web.app](https://labrepos-sync.web.app) | Realtime Collaborative Project & Review Workspace |
 
 ---
 
@@ -179,7 +167,7 @@ Add this script tag into the `<head>` of your project's `index.html`:
 <!-- Firebase Fleet Manager Universal Guard -->
 <script 
   src="http://localhost:4000/guard.js" 
-  data-site-id="aio-universe" 
+  data-site-id="lafsai" 
   data-check-interval="5000">
 </script>
 ```

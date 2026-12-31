@@ -25,7 +25,7 @@
     return null;
   })();
 
-  const siteId = script?.getAttribute('data-site-id') || window.FLEET_SITE_ID || 'aio-universe';
+  const siteId = script?.getAttribute('data-site-id') || window.FLEET_SITE_ID || '';
   const pollInterval = parseInt(script?.getAttribute('data-check-interval') || '3000', 10);
   const bypassParamName = script?.getAttribute('data-bypass-param') || 'bypass';
 

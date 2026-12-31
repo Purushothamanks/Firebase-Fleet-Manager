@@ -193,32 +193,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const siteIcons = {
-    'slss-system-share': 'fa-solid fa-desktop',
-    'aio-universe': 'fa-solid fa-robot',
-    'department-rpsit': 'fa-solid fa-graduation-cap',
-    'ecofinancies': 'fa-solid fa-chart-line',
-    'easy-kart-d6d3a': 'fa-solid fa-cart-shopping',
+    'arunelectricals': 'fa-solid fa-bolt',
     'lafsai': 'fa-solid fa-brain',
-    'task-teamtracker': 'fa-solid fa-list-check',
-    'webmarketz': 'fa-solid fa-store',
     'mygovthub': 'fa-solid fa-city',
-    'infinite-techfest': 'fa-solid fa-ticket',
     'portfoli-yo': 'fa-solid fa-user-tie',
     'labrepos-sync': 'fa-solid fa-code-branch'
   };
 
-  // Full 12-Project Default Fallback Registry
+  // Active 5-Project Default Fallback Registry
   const FALLBACK_FLEET = {
-    'slss-system-share': { site_id: 'slss-system-share', name: 'SLSS (System Live Screen Sharing)', tagline: 'Encrypted Real-Time Wayland Desktop Stream', url: 'https://slss-system-share.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'aio-universe': { site_id: 'aio-universe', name: 'AIO Platform', tagline: 'AI Tools Directory & Aggregator', url: 'https://aio-universe.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'department-rpsit': { site_id: 'department-rpsit', name: 'RPSIT Department Portal', tagline: 'Multi-Department Academic Portal', url: 'https://department-rpsit.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'ecofinancies': { site_id: 'ecofinancies', name: 'FinancePro', tagline: 'Business Finance & Accounting Suite', url: 'https://ecofinancies.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'easy-kart-d6d3a': { site_id: 'easy-kart-d6d3a', name: 'Easy Kart', tagline: 'Multi-Store E-Commerce Platform', url: 'https://easy-kart-d6d3a.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
+    'arunelectricals': { site_id: 'arunelectricals', name: 'Arun Electricals & Hardwares', tagline: 'Bilingual GST Tax Invoice & Billing Suite', url: 'https://arunelectricals.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
     'lafsai': { site_id: 'lafsai', name: 'LAF AI Platform', tagline: 'Autonomous Multimodal AI Engine', url: 'https://lafsai.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'task-teamtracker': { site_id: 'task-teamtracker', name: 'Team Task Tracker', tagline: 'Agile Project & Sprint Tracker', url: 'https://task-teamtracker.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'webmarketz': { site_id: 'webmarketz', name: 'Web Market', tagline: 'Tailwind UI Marketplace & Studio', url: 'https://webmarketz.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
     'mygovthub': { site_id: 'mygovthub', name: 'InfraPulse AI', tagline: 'Civic Infrastructure Copilot', url: 'https://mygovthub.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
-    'infinite-techfest': { site_id: 'infinite-techfest', name: 'Infinite Techfest 2026', tagline: 'National Inter-Collegiate Technical Symposium', url: 'https://infinite-techfest.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
     'portfoli-yo': { site_id: 'portfoli-yo', name: 'Purushothaman Portfolio', tagline: 'Full-Stack & AI Engineer Portfolio', url: 'https://portfoli-yo.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' },
     'labrepos-sync': { site_id: 'labrepos-sync', name: 'LabRepos', tagline: 'Realtime Collaborative Project & Review Workspace', url: 'https://labrepos-sync.web.app', status: 'live', bypass_key: 'fleet-admin-secret-2026' }
   };
@@ -416,7 +402,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const bulkMaintBtn = document.getElementById('btn-bulk-maint');
   if (bulkMaintBtn) {
     bulkMaintBtn.onclick = async () => {
-      if (!confirm("⚠️ Put ALL 8 managed websites under MAINTENANCE mode?")) return;
+      const count = Object.keys(fleetData).length;
+      if (!confirm(`⚠️ Put ALL ${count} managed websites under MAINTENANCE mode?`)) return;
       try {
         const endpoint = `${SUPABASE_URL}/rest/v1/site_maintenance?site_id=neq.none`;
         await fetch(endpoint, {
@@ -432,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
           })
         });
 
-        addAuditLog('BULK_MAINTENANCE', 'Put ALL 8 projects under maintenance mode');
+        addAuditLog('BULK_MAINTENANCE', `Put ALL ${count} projects under maintenance mode`);
         await loadFleet();
       } catch (err) {
         alert("Bulk error: " + err.message);
@@ -443,7 +430,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const bulkLiveBtn = document.getElementById('btn-bulk-live');
   if (bulkLiveBtn) {
     bulkLiveBtn.onclick = async () => {
-      if (!confirm("🟢 Restore ALL 8 managed websites to LIVE operation?")) return;
+      const count = Object.keys(fleetData).length;
+      if (!confirm(`🟢 Restore ALL ${count} managed websites to LIVE operation?`)) return;
       try {
         const endpoint = `${SUPABASE_URL}/rest/v1/site_maintenance?site_id=neq.none`;
         await fetch(endpoint, {
@@ -459,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
           })
         });
 
-        addAuditLog('BULK_RESTORE_LIVE', 'Restored ALL 8 projects to LIVE mode');
+        addAuditLog('BULK_RESTORE_LIVE', `Restored ALL ${count} projects to LIVE mode`);
         await loadFleet();
       } catch (err) {
         alert("Bulk error: " + err.message);
